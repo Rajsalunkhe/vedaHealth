@@ -1,0 +1,140 @@
+<main class="pt-24 pb-32">
+  <!-- Hero Section -->
+  <section class="px-container-margin py-16 bg-primary text-white relative overflow-hidden rounded-[3rem] premium-shadow animate-reveal mx-4 md:mx-8">
+    <!-- Decorative elements -->
+    <div class="absolute -top-32 -right-32 w-96 h-96 bg-white/10 rounded-full blur-3xl"></div>
+    <div class="absolute -bottom-32 -left-32 w-96 h-96 bg-secondary/20 rounded-full blur-3xl"></div>
+    <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+
+    <div class="max-w-2xl mx-auto text-center space-y-6 relative z-10">
+      <span class="inline-block font-bold text-xs text-white bg-white/20 backdrop-blur-md px-6 py-2 rounded-full tracking-[0.2em] uppercase border border-white/30 shadow-lg">
+        Wellness Library
+      </span>
+      <h1 class="font-headline-xl text-5xl md:text-7xl font-extrabold tracking-tight leading-[1.1]">
+        {{ langService.language() === 'en' ? 'Holistic Resources for Vibrant Living' : 'व्हायब्रंट लिव्हिंगसाठी सर्वांगीण संसाधने' }}
+      </h1>
+      <p class="font-body-md text-xl opacity-90 mt-6 leading-relaxed font-light">
+        {{ langService.language() === 'en' ? 'Science-backed protocols meet Ayurvedic wisdom. Download our most requested guides today.' : 'विज्ञान-आधारित प्रोटोकॉल आणि आयुर्वेदिक शहाणपण. आजच आमचे सर्वाधिक विनंती केलेले मार्गदर्शक डाउनलोड करा.' }}
+      </p>
+    </div>
+  </section>
+
+  <!-- Bento Resource Grid -->
+  <section class="px-container-margin mt-16 relative z-10 space-y-16 max-w-7xl mx-auto">
+    <!-- Resource Cards -->
+    <div *ngFor="let resource of resources; let i = index" 
+         class="premium-card flex flex-col md:flex-row overflow-hidden animate-reveal border border-white/50"
+         [style.animation-delay]="(i * 100) + 'ms'">
+      <div class="md:w-1/2 aspect-video md:aspect-auto relative overflow-hidden bg-surface-container-high group">
+        <img [src]="resource.image" [alt]="resource.titleEn" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+        <div class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors duration-500"></div>
+        <div class="absolute top-6 left-6">
+          <span class="bg-secondary/90 backdrop-blur-sm text-white px-6 py-2.5 rounded-full font-bold text-xs tracking-widest uppercase shadow-lg border border-white/20">
+            {{ langService.language() === 'en' ? 'Free Guide' : 'मोफत मार्गदर्शक' }}
+          </span>
+        </div>
+      </div>
+      <div class="md:w-1/2 p-10 md:p-16 space-y-6 flex flex-col justify-center bg-white/80 backdrop-blur-xl">
+        <h2 class="font-headline-md text-3xl md:text-4xl text-primary font-extrabold leading-tight">
+          {{ langService.language() === 'en' ? resource.titleEn : resource.titleMr }}
+        </h2>
+        <p class="font-body-md text-lg text-on-surface-variant leading-relaxed opacity-90 font-light">
+          {{ langService.language() === 'en' ? resource.descEn : resource.descMr }}
+        </p>
+        <div class="flex flex-wrap gap-3 pt-4">
+          <span *ngFor="let tag of resource.tags" class="px-5 py-2 bg-primary/5 text-primary font-bold text-xs tracking-widest uppercase rounded-full border border-primary/10">
+            {{ tag }}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lead Capture Form Card -->
+    <div class="glass rounded-[3rem] p-10 md:p-16 border border-white/50 premium-shadow animate-reveal stagger-2 max-w-4xl mx-auto">
+      <div class="text-center mb-12">
+        <div class="inline-flex items-center justify-center w-20 h-20 rounded-[2rem] bg-primary text-white mb-8 shadow-xl rotate-3 hover:rotate-0 transition-transform duration-500">
+          <span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">download</span>
+        </div>
+        <h3 class="font-headline-lg text-4xl md:text-5xl text-primary font-extrabold tracking-tight">
+          {{ langService.language() === 'en' ? 'Get Your Instant Access' : 'त्वरीत प्रवेश मिळवा' }}
+        </h3>
+        <p class="font-body-md text-xl text-on-surface-variant mt-4 opacity-80 font-light">
+          {{ langService.language() === 'en' ? 'Enter your details and choose your resource below.' : 'तुमचे तपशील प्रविष्ट करा आणि खाली तुमचे संसाधन निवडा.' }}
+        </p>
+      </div>
+
+      <form [formGroup]="resourceForm" (ngSubmit)="onSubmit()" class="space-y-6 max-w-2xl mx-auto">
+        <div class="space-y-3">
+          <label class="font-bold text-sm text-on-surface uppercase tracking-widest ml-2 flex items-center gap-2">
+            <span class="material-symbols-outlined text-[18px] text-primary">person</span>
+            {{ langService.language() === 'en' ? 'Full Name' : 'पूर्ण नाव' }}
+          </label>
+          <input 
+            formControlName="name"
+            class="w-full bg-white/50 border border-white/50 rounded-2xl px-6 py-5 focus:ring-2 focus:ring-primary focus:bg-white transition-all shadow-inner outline-none font-body-md text-lg backdrop-blur-sm" 
+            placeholder="{{ langService.language() === 'en' ? 'Namaste, your name...' : 'नमस्ते, तुमचे नाव...' }}" 
+            type="text">
+        </div>
+
+        <div class="space-y-3">
+          <label class="font-bold text-sm text-on-surface uppercase tracking-widest ml-2 flex items-center gap-2">
+            <span class="material-symbols-outlined text-[18px] text-primary">mail</span>
+            {{ langService.language() === 'en' ? 'Email Address' : 'ईमेल पत्ता' }}
+          </label>
+          <input 
+            formControlName="email"
+            class="w-full bg-white/50 border border-white/50 rounded-2xl px-6 py-5 focus:ring-2 focus:ring-primary focus:bg-white transition-all shadow-inner outline-none font-body-md text-lg backdrop-blur-sm" 
+            placeholder="email@domain.com" 
+            type="email">
+        </div>
+
+        <div class="space-y-3">
+          <label class="font-bold text-sm text-on-surface uppercase tracking-widest ml-2 flex items-center gap-2">
+            <span class="material-symbols-outlined text-[18px] text-primary">chat</span>
+            {{ langService.language() === 'en' ? 'WhatsApp Number' : 'व्हॉट्सॲप नंबर' }}
+          </label>
+          <div class="relative">
+            <span class="absolute left-6 top-1/2 -translate-y-1/2 text-primary font-bold text-lg">+91</span>
+            <input 
+              formControlName="phone"
+              class="w-full bg-white/50 border border-white/50 rounded-2xl pl-16 pr-6 py-5 focus:ring-2 focus:ring-primary focus:bg-white transition-all shadow-inner outline-none font-body-md text-lg backdrop-blur-sm" 
+              placeholder="10-digit number" 
+              type="tel">
+          </div>
+          <p class="text-sm text-on-surface-variant italic pl-2 opacity-70 font-medium">
+            {{ langService.language() === 'en' ? 'We\'ll send the PDF link via WhatsApp for easy access.' : 'आम्ही सुलभ प्रवेशासाठी व्हॉट्सॲपद्वारे पीडीएफ लिंक पाठवू.' }}
+          </p>
+        </div>
+
+        <button 
+          type="submit"
+          [disabled]="resourceForm.invalid || isSubmitted()"
+          class="w-full py-6 bg-[#27be52] text-white font-extrabold text-xl rounded-2xl shadow-xl shadow-green-500/20 hover:shadow-2xl hover:bg-[#22a548] active:scale-95 transition-all mt-8 flex items-center justify-center gap-3">
+          <span *ngIf="!isSubmitted()">{{ langService.language() === 'en' ? 'Download Now' : 'आता डाउनलोड करा' }}</span>
+          <span *ngIf="isSubmitted()">{{ langService.language() === 'en' ? 'Sent!' : 'पाठवले!' }}</span>
+          <span class="material-symbols-outlined text-2xl">arrow_forward</span>
+        </button>
+        
+        <p class="text-center font-bold text-xs uppercase tracking-widest text-on-surface-variant opacity-70 mt-6">
+          {{ langService.language() === 'en' ? 'Join 15,000+ others pursuing holistic health.' : 'सर्वांगीण आरोग्याचा ध्यास घेणाऱ्या १५,०००+ इतरांमध्ये सामील व्हा.' }}
+        </p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Quick Tips Rows -->
+  <section class="px-container-margin py-20">
+    <h4 class="font-headline-md text-4xl text-primary font-extrabold mb-10 tracking-tight">{{ langService.language() === 'en' ? 'Quick Tips Library' : 'क्विक टिप्स लायब्ररी' }}</h4>
+    <div class="flex overflow-x-auto gap-8 pb-8 snap-x hide-scrollbar px-4 -mx-4">
+      <div *ngFor="let tip of quickTips; let i = index" 
+           class="min-w-[320px] glass p-10 rounded-[3rem] border border-white/50 premium-shadow snap-start hover:-translate-y-2 transition-all group cursor-pointer animate-reveal"
+           [style.animation-delay]="(i * 100) + 'ms'">
+        <div class="w-16 h-16 bg-secondary/10 rounded-2xl flex items-center justify-center text-secondary mb-8 group-hover:scale-110 group-hover:bg-secondary group-hover:text-white transition-all duration-300">
+          <span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">{{ tip.icon }}</span>
+        </div>
+        <h5 class="font-headline-md text-2xl text-primary font-extrabold mb-3">{{ langService.language() === 'en' ? tip.titleEn : tip.titleMr }}</h5>
+        <p class="text-lg text-on-surface-variant leading-relaxed opacity-80 font-light">{{ langService.language() === 'en' ? tip.descEn : tip.descMr }}</p>
+      </div>
+    </div>
+  </section>
+</main>

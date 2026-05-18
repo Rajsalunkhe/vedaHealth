@@ -1,0 +1,122 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary: 154 100% 12%;      /* #003d1f - Deep Forest */
+  --primary-light: 154 40% 25%;
+  --secondary: 16 75% 45%;     /* #c75221 - Burnt Sienna */
+  --secondary-light: 16 80% 65%;
+  --accent: 45 100% 50%;       /* Gold */
+  --bg-sand: 40 30% 98%;
+  --glass-white: rgba(255, 255, 255, 0.85);
+  --glass-border: rgba(255, 255, 255, 0.4);
+}
+
+body {
+  font-family: 'Source Serif 4', serif;
+  @apply bg-[#fdfcf9] text-primary antialiased selection:bg-primary selection:text-white;
+  background-attachment: fixed;
+  background-size: cover;
+  min-height: 100dvh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Background Animated Orbs */
+body::before, body::after {
+  content: '';
+  position: fixed;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  filter: blur(120px);
+  z-index: -1;
+  opacity: 0.15;
+  animation: orb-float 20s infinite alternate;
+}
+
+body::before {
+  background: hsl(var(--primary));
+  top: -200px;
+  right: -200px;
+}
+
+body::after {
+  background: hsl(var(--secondary));
+  bottom: -200px;
+  left: -200px;
+  animation-delay: -10s;
+}
+
+@keyframes orb-float {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(100px, 100px) scale(1.1); }
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Manrope', sans-serif;
+  @apply tracking-tight;
+}
+
+.glass {
+  background: var(--glass-white);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 8px 32px 0 rgba(0, 45, 26, 0.05);
+}
+
+.glass-dark {
+  background: rgba(0, 45, 26, 0.1);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.premium-card {
+  @apply glass rounded-[2.5rem] overflow-hidden transition-all duration-700 hover:shadow-[0_40px_80px_-20px_rgba(0,45,26,0.15)] hover:-translate-y-3;
+}
+
+.btn-premium {
+  @apply relative overflow-hidden px-10 py-5 rounded-2xl font-bold transition-all duration-500 active:scale-95 shadow-xl hover:shadow-2xl flex items-center justify-center gap-3 uppercase tracking-widest text-sm;
+}
+
+.btn-primary-premium {
+  @apply btn-premium bg-primary text-white hover:bg-primary/90;
+}
+
+.btn-secondary-premium {
+  @apply btn-premium bg-secondary text-white hover:bg-secondary/90;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom animations */
+@keyframes revealUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-reveal {
+  animation: revealUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.stagger-1 { animation-delay: 100ms; }
+.stagger-2 { animation-delay: 200ms; }
+.stagger-3 { animation-delay: 300ms; }
+.stagger-4 { animation-delay: 400ms; }

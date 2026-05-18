@@ -1,0 +1,167 @@
+<main class="pt-24 pb-32">
+  <!-- Hero Section -->
+  <section class="px-container-margin mb-20 relative">
+    <div class="relative overflow-hidden rounded-[3rem] h-[70vh] min-h-[600px] flex flex-col justify-center p-12 lg:p-20 text-white group shadow-2xl">
+      <div class="absolute inset-0 z-0">
+        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrE4-WOyZybqTMoKjRrdvaleBuqhbSIXKrkSRZi_2TcCpd6eiGKW8hu6doc-B0sB0Rw4NcTJ9JZg_jEcAi8fwl2yluZ8y6cYKw0qWgjYWz-A5BnaMzu_wYuVWsIyVehXNuMVykX_wugRN8J8YWcQjkFrK7eb4lalKpbn-I7I2UEQwbwq15w1CnFLZJsIE1NQoy0Xy6kAE2Udu9_SELcYd0yyFNceDAwFgGJAdBnok6yzyzH5Ui_w0mOBNDhQnv6i3X-K2LHvYVanQ" 
+             alt="Suvarana Sathva" 
+             class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105">
+        <div class="absolute inset-0 bg-gradient-to-r from-black/90 via-black/50 to-transparent"></div>
+      </div>
+      <div class="relative z-10 space-y-6 max-w-3xl animate-reveal">
+        <span class="inline-block px-6 py-2 bg-secondary text-white font-bold text-xs uppercase tracking-[0.2em] rounded-full shadow-lg backdrop-blur-md border border-white/20">
+          {{ langService.language() === 'en' ? 'Pre-Launch Exclusive' : 'प्री-लाँच एक्सक्लुझिव्ह' }}
+        </span>
+        <h2 class="font-headline-xl text-6xl md:text-8xl font-extrabold leading-[1.1] tracking-tight text-transparent bg-clip-text bg-gradient-to-br from-white to-white/70">
+          Suvarana Sathva
+        </h2>
+        <p class="font-body-lg text-xl md:text-2xl text-white/80 leading-relaxed font-light">
+          {{ langService.language() === 'en' ? 'The liquid gold of Ayurveda, refined by modern molecular science for cellular vitality.' : 'आयुर्वेदाचे द्रव सोने, पेशींच्या चैतन्यासाठी आधुनिक रेणू विज्ञानाद्वारे परिष्कृत.' }}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bento Grid Section -->
+  <section class="px-container-margin grid grid-cols-1 lg:grid-cols-12 gap-8 mb-24">
+    <div class="lg:col-span-5 glass rounded-[3rem] p-12 premium-shadow relative overflow-hidden group animate-reveal stagger-1">
+      <div class="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl group-hover:bg-primary/10 transition-colors duration-700"></div>
+      <div class="w-20 h-20 bg-white rounded-[2rem] flex items-center justify-center mb-10 shadow-lg border border-primary/10">
+        <span class="material-symbols-outlined text-primary text-4xl" style="font-variation-settings: 'FILL' 1;">spa</span>
+      </div>
+      <h3 class="font-headline-md text-4xl font-extrabold mb-6 text-primary tracking-tight">
+        {{ langService.language() === 'en' ? 'Ancient Wisdom' : 'प्राचीन ज्ञान' }}
+      </h3>
+      <p class="font-body-md text-lg text-on-surface-variant leading-relaxed opacity-90">
+        {{ langService.language() === 'en' ? 'Sourced from the high-altitude valleys of Kashmir, our Saffron is harvested at dawn to preserve the \'Sathva\'—the pure essence of life.' : 'काश्मीरच्या उंच दऱ्यांमधून मिळवलेली आमची केशर \'सत्व\' टिकवून ठेवण्यासाठी पहाटे काढली जाते - जीवनाचे शुद्ध सार.' }}
+      </p>
+    </div>
+
+    <div class="lg:col-span-7 bg-primary text-white rounded-[3rem] p-12 premium-shadow flex flex-col justify-between relative overflow-hidden animate-reveal stagger-2">
+      <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+      <div class="relative z-10">
+        <h3 class="font-headline-md text-4xl font-extrabold mb-6 text-primary-fixed tracking-tight">
+          {{ langService.language() === 'en' ? 'Clinical Precision' : 'क्लिनिकल अचूकता' }}
+        </h3>
+        <p class="font-body-md text-xl opacity-90 leading-relaxed font-light max-w-2xl">
+          {{ langService.language() === 'en' ? 'Every drop is cold-extracted using bio-mimicry technology to ensure maximum bioavailability and antioxidant potency.' : 'जास्तीत जास्त जैवउपलब्धता आणि अँटीऑक्सिडंट सामर्थ्य सुनिश्चित करण्यासाठी बायो-मिमिक्री तंत्रज्ञानाचा वापर करून प्रत्येक थेंब कोल्ड-एक्सट्रॅक्ट केला जातो.' }}
+        </p>
+      </div>
+      <div class="relative z-10 flex items-center gap-4 mt-12 pt-8 border-t border-white/10">
+        <div class="flex items-center gap-3 bg-white/10 px-6 py-3 rounded-full backdrop-blur-md">
+          <span class="material-symbols-outlined text-tertiary-fixed text-3xl" data-icon="verified">verified</span>
+          <span class="font-label-lg text-sm text-white font-bold tracking-[0.2em] uppercase">98% Pure Extract</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIP Waitlist Form Section -->
+  <section class="px-container-margin mb-24 relative">
+    <div class="absolute inset-0 bg-primary/5 rounded-[4rem] transform -rotate-1 scale-105"></div>
+    <div class="glass p-12 lg:p-20 rounded-[3rem] relative overflow-hidden premium-shadow">
+      <div class="relative z-10 flex flex-col lg:flex-row gap-16 items-center">
+        
+        <!-- Text Content -->
+        <div class="lg:w-1/2 space-y-8">
+          <h3 class="font-headline-lg text-5xl md:text-6xl font-extrabold text-primary tracking-tight leading-[1.1]">
+            {{ langService.language() === 'en' ? 'Join the Inner Circle' : 'इनर सर्कलमध्ये सामील व्हा' }}
+          </h3>
+          <p class="font-body-md text-xl text-on-surface-variant leading-relaxed opacity-90">
+            {{ langService.language() === 'en' ? 'Be among the first to experience Suvarana Sathva. VIP members receive early access and a special pre-launch gift.' : 'सुवर्ण सत्त्व अनुभवणारे पहिले व्हा. व्हीआयपी सदस्यांना लवकर प्रवेश आणि विशेष प्री-लाँच भेट मिळेल.' }}
+          </p>
+          <div class="flex items-center gap-6">
+            <div class="w-16 h-16 rounded-full bg-secondary/10 flex items-center justify-center">
+              <span class="material-symbols-outlined text-secondary text-3xl">redeem</span>
+            </div>
+            <div>
+              <span class="font-headline-xl text-3xl font-extrabold text-secondary block">20% OFF</span>
+              <span class="font-label-sm text-sm text-on-surface-variant uppercase tracking-widest font-bold">Reserved for VIP</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form Card -->
+        <div class="lg:w-1/2 w-full">
+          <div class="bg-white rounded-[2.5rem] p-10 md:p-12 shadow-2xl border border-primary/5">
+            <div *ngIf="!isSubmitted(); else successState">
+              <form [formGroup]="waitlistForm" (ngSubmit)="onSubmit()" class="space-y-6">
+                <div class="space-y-2">
+                  <label class="font-label-lg text-sm text-on-surface font-bold uppercase tracking-widest ml-2">Your Email</label>
+                  <input 
+                    formControlName="email"
+                    class="w-full bg-surface-container-low border-none rounded-2xl px-8 py-6 font-body-md text-lg shadow-inner focus:ring-2 focus:ring-secondary transition-all outline-none" 
+                    placeholder="name@example.com" 
+                    type="email">
+                </div>
+                <button 
+                  type="submit"
+                  [disabled]="waitlistForm.invalid"
+                  class="w-full bg-secondary text-white font-bold text-lg py-6 rounded-2xl shadow-xl shadow-secondary/20 hover:shadow-2xl hover:bg-on-secondary-fixed-variant active:scale-95 transition-all transform hover:-translate-y-1">
+                  {{ langService.language() === 'en' ? 'RESERVE EARLY ACCESS' : 'लवकर प्रवेश राखीव करा' }}
+                </button>
+              </form>
+              <p class="text-center text-sm text-on-surface-variant/70 mt-6 font-medium">
+                {{ langService.language() === 'en' ? 'Launching Winter 2024. Limited small-batch production.' : 'हिवाळा २०२४ लाँच होत आहे. मर्यादित स्मॉल-बॅच उत्पादन.' }}
+              </p>
+            </div>
+
+            <ng-template #successState>
+              <div class="py-12 animate-scale-in text-center">
+                <div class="w-24 h-24 bg-green-50 rounded-full flex items-center justify-center mx-auto mb-8 shadow-inner border border-green-100">
+                  <span class="material-symbols-outlined text-5xl text-green-600 font-bold">check</span>
+                </div>
+                <h3 class="text-3xl font-extrabold text-primary mb-4">{{ langService.language() === 'en' ? 'Welcome to the Circle!' : 'वर्तुळात आपले स्वागत आहे!' }}</h3>
+                <p class="text-on-surface-variant text-lg">
+                  {{ langService.language() === 'en' ? 'You\'re officially on the VIP list. We\'ll notify you soon.' : 'तुम्ही अधिकृतपणे व्हीआयपी यादीत आहात. आम्ही तुम्हाला लवकरच कळवू.' }}
+                </p>
+              </div>
+            </ng-template>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lifestyle Images Grid -->
+  <section class="px-container-margin">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 h-[600px]">
+      <!-- Left Column -->
+      <div class="md:col-span-5 space-y-8 flex flex-col">
+        <!-- Benefit Chips mini-section inside left col -->
+        <div class="bg-white rounded-[2.5rem] p-8 shadow-xl border border-outline-variant/10 flex-shrink-0">
+          <h4 class="font-label-lg text-sm text-on-surface-variant mb-6 uppercase tracking-widest font-bold">Key Benefits</h4>
+          <div class="flex flex-wrap gap-3">
+            <span *ngFor="let benefit of benefits" class="px-6 py-3 bg-surface-container-low text-primary rounded-xl font-bold text-sm">
+              {{ langService.language() === 'en' ? benefit.en : benefit.mr }}
+            </span>
+          </div>
+        </div>
+        
+        <!-- Sustainable Box -->
+        <div class="flex-grow p-10 bg-tertiary-container text-white rounded-[2.5rem] flex flex-col justify-end shadow-2xl relative overflow-hidden group">
+          <div class="absolute inset-0 bg-gradient-to-br from-tertiary-container to-primary"></div>
+          <div class="absolute top-0 right-0 w-48 h-48 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-2xl"></div>
+          <div class="relative z-10">
+            <span class="material-symbols-outlined text-tertiary-fixed mb-6 text-5xl group-hover:rotate-12 transition-transform" data-icon="eco">eco</span>
+            <p class="font-headline-md text-3xl font-extrabold">{{ langService.language() === 'en' ? 'Sustainable Harvesting' : 'शाश्वत कापणी' }}</p>
+            <p class="text-base opacity-80 mt-3">Ethically sourced, naturally preserved.</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Right Column -->
+      <div class="md:col-span-7 relative group rounded-[3rem] overflow-hidden shadow-2xl h-full">
+        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCa55IQ08MahoX7cyNNa-1LbpCu3mtplB9Whmv7irsiRCHcBA9v0ps26jzhP6mfbKCHRe0UHISBi8TZDX5BBZEJhdNtIq4bwRehuDA1bd91C24lsumcTJWCkSPma6JkHMy8pm4SOzohzIjG5twJNZDnvfjH7l1Gcka5om2NNTWQlFsxv7_mNQrdrlYIzvdZ8tUYjHjxCqVQ4_KFaqzUY7NDbh19y-mxaNGMxKz_8U2zq9sHRINRV7HQ6D-SpHw6eSgFRhL4fOmHQ-A" 
+             alt="Science" 
+             class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+        <div class="absolute bottom-12 left-12 text-white max-w-sm">
+          <h4 class="text-4xl font-extrabold mb-4">Molecular Excellence</h4>
+          <p class="text-lg opacity-90 leading-relaxed font-light">Rigorously tested for purity and efficacy in every batch.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+

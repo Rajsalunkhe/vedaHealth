@@ -1,0 +1,123 @@
+<main class="pt-24 pb-32">
+  <!-- Hero Section -->
+  <section class="px-container-margin py-16 text-center animate-reveal">
+    <div class="inline-flex items-center gap-3 mb-6 bg-secondary/10 px-6 py-2 rounded-full border border-secondary/20 shadow-sm backdrop-blur-sm">
+      <span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+      <span class="text-secondary font-bold tracking-widest uppercase text-xs">Wellness Library</span>
+    </div>
+    <h2 class="font-headline-xl text-5xl md:text-7xl text-primary tracking-tight font-extrabold leading-[1.1]">
+      {{ langService.language() === 'en' ? 'Health Tips Hub' : 'आरोग्य टिप्स हब' }}
+    </h2>
+    <p class="font-body-md text-xl text-on-surface-variant mt-6 max-w-2xl mx-auto leading-relaxed opacity-90 font-light">
+      {{ langService.language() === 'en' ? 'Traditional wisdom meets modern science for your daily wellness.' : 'तुमच्या दैनंदिन आरोग्यासाठी पारंपारिक ज्ञान आणि आधुनिक विज्ञानाचा संगम.' }}
+    </p>
+  </section>
+
+  <!-- Horizontal category scroll -->
+  <nav class="sticky top-[88px] z-40 py-6 mb-8 transition-all backdrop-blur-2xl bg-white/40 border-y border-white/40 shadow-sm">
+    <div class="flex gap-4 px-container-margin overflow-x-auto hide-scrollbar max-w-7xl mx-auto">
+      <button 
+        (click)="setCategory('all')"
+        [class]="selectedCategory() === 'all' ? 'bg-primary text-white shadow-xl scale-105' : 'glass text-on-surface hover:bg-white/90'"
+        class="flex-shrink-0 px-8 py-4 rounded-2xl font-bold text-sm hover:opacity-90 transition-all border border-transparent whitespace-nowrap">
+        {{ langService.language() === 'en' ? 'All' : 'सर्व' }}
+      </button>
+      <button 
+        *ngFor="let cat of categories"
+        (click)="setCategory(cat)"
+        [class]="selectedCategory() === cat ? 'bg-primary text-white shadow-xl scale-105' : 'glass text-on-surface hover:bg-white/90'"
+        class="flex-shrink-0 px-8 py-4 rounded-2xl font-bold text-sm hover:opacity-90 transition-all border border-transparent whitespace-nowrap">
+        {{ getCategoryName(cat) }}
+      </button>
+    </div>
+  </nav>
+
+  <!-- Article View (Detail or Featured) -->
+  <section class="px-container-margin mt-12 max-w-5xl mx-auto" *ngIf="currentArticle">
+    <div class="glass rounded-[3rem] overflow-hidden premium-shadow animate-reveal border border-white/50">
+      <!-- YouTube Player -->
+      <div class="aspect-video bg-black relative">
+        <iframe 
+          class="absolute inset-0 w-full h-full"
+          [src]="currentArticle.videoId | safeYoutube" 
+          title="YouTube video player" 
+          frameborder="0" 
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+          allowfullscreen>
+        </iframe>
+      </div>
+
+      <!-- Content -->
+      <div class="p-10 md:p-16 space-y-8 bg-white/80 backdrop-blur-3xl">
+        <div class="flex items-center gap-4">
+          <span class="bg-secondary/10 text-secondary px-5 py-2 rounded-full text-xs font-bold uppercase tracking-widest border border-secondary/20">
+            {{ getCategoryName(currentArticle.category) }}
+          </span>
+          <span class="text-on-surface-variant text-sm font-bold flex items-center gap-2 opacity-80">
+            <span class="material-symbols-outlined text-[18px]">schedule</span> 
+            {{ langService.language() === 'en' ? '8 min read' : '८ मिनिटे वाचन' }}
+          </span>
+        </div>
+
+        <h3 class="font-headline-xl text-4xl md:text-5xl text-primary font-extrabold leading-[1.2] tracking-tight">
+          {{ langService.language() === 'en' ? currentArticle.titleEn : currentArticle.titleMr }}
+        </h3>
+
+        <div class="prose prose-lg max-w-none prose-p:font-body-md prose-p:text-lg prose-p:leading-relaxed prose-p:text-on-surface-variant">
+          <p class="italic border-l-4 border-secondary/50 pl-8 py-4 bg-secondary/5 rounded-r-2xl font-medium text-xl text-primary/80">
+            {{ langService.language() === 'en' ? currentArticle.contentEn.split('.')[0] + '.' : currentArticle.contentMr.split('.')[0] + '.' }}
+          </p>
+          <p class="mt-6 opacity-90 font-light">
+            {{ langService.language() === 'en' ? currentArticle.contentEn : currentArticle.contentMr }}
+          </p>
+        </div>
+
+        <div class="pt-8 mt-8 border-t border-outline-variant/10">
+          <button 
+            (click)="showArticleList()"
+            class="w-full sm:w-auto px-8 py-4 glass text-primary font-bold rounded-2xl flex items-center justify-center gap-3 active:scale-95 transition-all hover:bg-primary/5 hover:shadow-lg">
+            <span class="material-symbols-outlined">arrow_back</span>
+            {{ langService.language() === 'en' ? 'Back to Library' : 'ग्रंथालयाकडे परत' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Blog Card List -->
+  <section class="px-container-margin mt-12 space-y-10" *ngIf="!selectedArticleId()">
+    <h4 class="font-headline-md text-3xl text-primary font-extrabold tracking-tight">{{ langService.language() === 'en' ? 'More Insights' : 'अधिक माहिती' }}</h4>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <article 
+        *ngFor="let article of filteredArticles(); let i = index"
+        (click)="selectArticle(article.id)"
+        class="premium-card p-6 flex flex-col sm:flex-row gap-6 items-center group cursor-pointer animate-reveal"
+        [style.animation-delay]="(i * 100) + 'ms'">
+        <div class="w-full sm:w-40 h-48 sm:h-40 rounded-2xl overflow-hidden flex-shrink-0 shadow-inner relative">
+          <img [src]="'https://img.youtube.com/vi/' + article.videoId + '/mqdefault.jpg'" 
+               [alt]="article.titleEn" 
+               class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+          <div class="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-colors duration-500"></div>
+          <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+            <div class="w-12 h-12 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center text-primary shadow-xl">
+              <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+            </div>
+          </div>
+        </div>
+        <div class="flex-grow flex flex-col justify-center">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-secondary font-bold text-xs uppercase tracking-widest bg-secondary/10 px-3 py-1 rounded-lg">{{ getCategoryName(article.category) }}</span>
+            <span class="text-on-surface-variant text-xs font-bold opacity-70">5 min read</span>
+          </div>
+          <h5 class="font-headline-md text-xl text-primary font-extrabold line-clamp-2 leading-tight group-hover:text-secondary transition-colors">
+            {{ langService.language() === 'en' ? article.titleEn : article.titleMr }}
+          </h5>
+          <p class="font-body-md text-sm text-on-surface-variant mt-3 line-clamp-2 opacity-80 leading-relaxed font-light">
+            {{ langService.language() === 'en' ? article.contentEn : article.contentMr }}
+          </p>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>

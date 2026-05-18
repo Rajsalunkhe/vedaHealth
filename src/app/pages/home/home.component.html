@@ -1,0 +1,220 @@
+<main class="pt-24 pb-32">
+  <!-- Hero Section -->
+  <!-- Cinematic Hero Section -->
+  <section class="min-h-[85vh] flex items-center justify-center px-container-margin py-20 relative">
+    <div class="w-full max-w-7xl grid grid-cols-1 lg:grid-cols-2 items-center gap-16 lg:gap-24">
+      
+      <!-- Text Side -->
+      <div class="space-y-10 animate-reveal text-center lg:text-left relative z-10">
+        <div class="inline-flex items-center gap-3 px-6 py-2 bg-primary/5 rounded-full border border-primary/10 backdrop-blur-md">
+          <span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+          <span class="text-xs font-bold text-primary uppercase tracking-[0.2em]">{{ langService.language() === 'en' ? 'Authentic Ayurveda' : 'अस्सल आयुर्वेद' }}</span>
+        </div>
+        
+        <h1 class="font-headline-xl text-6xl md:text-8xl text-primary font-extrabold leading-[1] tracking-tight">
+          {{ langService.language() === 'en' ? 'Ancient Soul,' : 'प्राचीन आत्मा,' }}
+          <span class="text-secondary">{{ langService.language() === 'en' ? 'Modern Logic.' : 'आधुनिक तर्क.' }}</span>
+        </h1>
+        
+        <p class="font-body-md text-xl md:text-2xl text-on-surface-variant leading-relaxed max-w-xl mx-auto lg:mx-0 font-light">
+          {{ langService.language() === 'en' ? 'Bridging scientific precision with the soul of Ayurveda for your holistic journey.' : 'तुमच्या सर्वांगीण प्रवासासाठी आयुर्वेदाच्या आत्म्यासह वैज्ञानिक अचूकता जोडणे.' }}
+        </p>
+        
+        <div class="flex flex-col sm:flex-row items-center gap-6 justify-center lg:justify-start pt-4">
+          <button routerLink="/resources" class="btn-primary-premium w-full sm:w-auto">
+            {{ langService.language() === 'en' ? 'Explore Library' : 'ग्रंथालय शोधा' }}
+            <span class="material-symbols-outlined">arrow_forward</span>
+          </button>
+          <a routerLink="/suvarana-sathva" class="text-primary font-bold uppercase tracking-widest text-sm hover:text-secondary transition-colors flex items-center gap-2 group">
+            {{ langService.language() === 'en' ? 'Discover Suvarana' : 'सुवर्ण शोधा' }}
+            <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">chevron_right</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Image Side -->
+      <div class="relative animate-reveal stagger-1">
+        <div class="absolute inset-0 bg-secondary/5 rounded-[4rem] rotate-6 scale-105 blur-2xl"></div>
+        <div class="relative aspect-[4/5] rounded-[4rem] overflow-hidden shadow-2xl group border-[12px] border-white/50 backdrop-blur-md">
+          <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAy36qO1P9mOZITzPKcQEmsT9nuCjk7kenplIJjr7hMdmRXSxt-IpaOYCMNbO-HJqCfqgzDUQpmhf6f6fAT9279QIYwI5Lfy819YYJIOrM8vI9wt3Odncfa77SS5m69fP3ww2PecxzfCwfODnFSDGzaSTi_LN9QZY4tMJmAJQRU17XQevc6grfkwlJ4aBqLgH0hrIy6P9YAFFD7sGPecmLK_1e7T5jtDESlYUxyO12zycxgT8Z4ugHOJA894DsHqVuzLwFHrqhOlF0" 
+               alt="VedaHealth Lifestyle" 
+               class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+          <div class="absolute inset-0 bg-gradient-to-t from-primary/40 to-transparent"></div>
+          
+          <!-- Floating UI elements over image -->
+          <div class="absolute bottom-10 left-10 glass p-6 rounded-3xl max-w-[240px] animate-reveal stagger-3">
+            <div class="flex items-center gap-4 mb-3">
+              <div class="w-10 h-10 rounded-full bg-secondary flex items-center justify-center text-white">
+                <span class="material-symbols-outlined text-xl">verified</span>
+              </div>
+              <span class="text-xs font-bold text-primary uppercase tracking-widest">99% Satisfaction</span>
+            </div>
+            <p class="text-[11px] leading-relaxed text-on-surface-variant font-medium">Verified by our 1M+ global community members.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Social Proof Section -->
+  <section class="px-container-margin py-12">
+    <div class="flex flex-col items-center gap-6 premium-card p-12 text-center animate-reveal stagger-1">
+      <div class="flex -space-x-6 mb-4">
+        <div class="w-16 h-16 rounded-full border-4 border-white overflow-hidden shadow-lg z-30 hover:-translate-y-2 transition-transform">
+          <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9cGYVT3jTu_cc7rw3a-dCT-n8NQou0BqZ4kwODX6idTS0mR9aKJ40Iatf8fFkG6WXwOLNNWGKQSlzu2fgWIue8AmAsz2dSDWKUnr04TpODiSPo0hKHVE9roMxincjRacAZ5FQEuQZ2_ez6VvWMtRNH8FojHcVTtfiOKjxuJNTdTqo4YCzQsCQxI8duxGVcaKFyk9FslZiwO2iBPH8uiwoJ8ul9xjxyN8l600-VZc558H6SUkOnm-KppZZCPGA2WGONkzuct_TEas" alt="User 1" class="w-full h-full object-cover">
+        </div>
+        <div class="w-16 h-16 rounded-full border-4 border-white overflow-hidden shadow-lg z-20 hover:-translate-y-2 transition-transform">
+          <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAZ8fsuMYlWKVTvTutHI1nBOCEha17PuMLC_xuQC208tWhFgyLIkWWebOJ42LT2ui0orO6bUTR7octelLfSBNscSNi2L-h_a4Kg8dhtVelfeCB3up6jg6qPvyM5Jmm4-KLRy_8YtNj7FbKuQSfUK2L7ZH-mInLJQG7Yrp5xSJ2proKFG8oMh5sc1QNwTbfC-aZgQhDWbuIVHLS0dduUp4cLs_JJhWreNHgTgiTo0HFcH1Ww6FrX8WH2QE-2YAoGeycDXpPTH2ekvM" alt="User 2" class="w-full h-full object-cover">
+        </div>
+        <div class="w-16 h-16 rounded-full border-4 border-white overflow-hidden shadow-lg z-10 hover:-translate-y-2 transition-transform">
+          <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDUynXYNWJAJBZRnJ6pGphR0zFHEqHYUiZFazxPqTbMyzqk3PijH2VNzf-J9PlVEuKsLFJf6AmWYPHH52ax70muKaDcLMPmBSW2cNhUPd_chFonbxM046wzhUtMWZGiCl0gdbn5oKwFyW6nyz96BCQDIdubfc_MJXJBQtEzY3wtXbP45evtBSd_FZO0ffu9RVLr93tXPJiYoBLN6SvaQlqAhOSagnpKI7wNOyKJ4iAygjPKKJT7jfo-N7mGrVu1OwfjFIA0iKvqBA" alt="User 3" class="w-full h-full object-cover">
+        </div>
+        <div class="w-16 h-16 rounded-full border-4 border-white bg-secondary flex items-center justify-center text-white text-sm font-extrabold shadow-lg z-0">
+          +1M
+        </div>
+      </div>
+      <div>
+        <h3 class="font-headline-md text-3xl text-primary font-extrabold tracking-tight">
+          <span [appAnimateNumber]="1000000">0</span>+ {{ langService.language() === 'en' ? 'Community' : 'समुदाय' }}
+        </h3>
+        <p class="text-sm text-secondary uppercase tracking-[0.2em] font-bold mt-2">
+          {{ langService.language() === 'en' ? 'Transforming Lives Daily' : 'दररोज जीवन बदलत आहे' }}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Meet the Founder Section -->
+  <section class="px-container-margin py-16 animate-reveal stagger-2">
+    <div class="flex flex-col lg:flex-row items-center gap-16">
+      <div class="lg:w-1/3 relative">
+        <div class="w-full aspect-square rounded-[3rem] overflow-hidden shadow-2xl rotate-3 bg-secondary/10 p-4 border border-secondary/20 group">
+          <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAc52IJ-oSPYou1gWTbuSdgregtMkARfZNJlyKlR1A3682gZgo4JdAWslkRQ2Y2yuY31we84SpEqqKaDbwvFoMDy0RFPQTvyqwXBYHeoesK539BEd8ESHZn8EQxLVR3exwmqTMmHWRIuyBDb8PKGDwDQKo0FvjhRoeA2a9nvyoaG_evOQorqTXByvu3VFqcERgv_cDxphtS1gXWtyTvlUWu_7E_FvaqxDwU3q1YhUgwm3BpPhR2PNrspULEVoIfwfc5HuxW6ylMe0g" 
+               alt="Shweta" 
+               class="w-full h-full object-cover rounded-[2rem] -rotate-3 group-hover:rotate-0 transition-transform duration-700">
+        </div>
+      </div>
+      <div class="lg:w-2/3 space-y-8">
+        <h2 class="font-headline-xl text-5xl md:text-6xl font-extrabold text-primary tracking-tight">
+          {{ langService.language() === 'en' ? 'Meet Shweta' : 'श्वेताला भेटा' }}
+        </h2>
+        <div class="space-y-6 font-body-md text-xl text-on-surface-variant leading-relaxed opacity-90">
+          <p>
+            {{ langService.language() === 'en' ? 'Shweta is a wellness expert dedicated to bringing the deep-rooted wisdom of Ayurveda into our modern, fast-paced lives.' : 'श्वेता एक आरोग्य तज्ज्ञ आहे जी आयुर्वेदाचे सखोल ज्ञान आपल्या आधुनिक, वेगवान जीवनात आणण्यासाठी समर्पित आहे.' }}
+          </p>
+          <p>
+            {{ langService.language() === 'en' ? 'With over 10 years of research in holistic nutrition and ancient sciences, she bridges the gap between what we know and what we practice.' : 'सर्वांगीण पोषण आणि प्राचीन विज्ञानातील १० वर्षांहून अधिक संशोधनासह, ती आपल्याला माहित असलेल्या आणि आपण काय आचरणात आणतो यामधील दरी कमी करते.' }}
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-4 pt-4">
+          <div class="flex items-center gap-3 px-6 py-3 bg-primary/5 rounded-full border border-primary/10">
+            <span class="material-symbols-outlined text-primary">school</span>
+            <span class="text-sm font-bold text-primary uppercase tracking-widest">Nutrition Expert</span>
+          </div>
+          <div class="flex items-center gap-3 px-6 py-3 bg-secondary/5 rounded-full border border-secondary/10">
+            <span class="material-symbols-outlined text-secondary">verified</span>
+            <span class="text-sm font-bold text-secondary uppercase tracking-widest">Ayurveda Researcher</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Video Section -->
+  <section class="px-container-margin py-16 animate-reveal stagger-2">
+    <div class="flex flex-col gap-8">
+      <div class="flex items-center justify-between">
+        <h2 class="font-headline-md text-4xl font-extrabold text-primary tracking-tight">{{ langService.language() === 'en' ? 'Featured Insights' : 'वैशिष्ट्यीकृत अंतर्दृष्टी' }}</h2>
+        <span class="bg-secondary/10 text-secondary px-4 py-2 rounded-full font-bold text-sm flex items-center gap-2">
+          Viral Today <span class="material-symbols-outlined text-[18px]">trending_up</span>
+        </span>
+      </div>
+      
+      <div class="relative w-full aspect-video rounded-[3rem] overflow-hidden premium-shadow bg-black group cursor-pointer border border-white/50">
+        <iframe 
+          class="absolute inset-0 w-full h-full"
+          src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
+          title="Viral Video"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+          allowfullscreen>
+        </iframe>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
+        <!-- Ayurveda Basics Card -->
+        <div routerLink="/health-tips" class="premium-card p-8 md:p-10 flex flex-col justify-between group cursor-pointer bg-gradient-to-br from-white to-primary/5 min-h-[300px]">
+          <div class="flex justify-between items-start mb-6">
+            <div class="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors duration-300">
+              <span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">spa</span>
+            </div>
+            <div class="w-10 h-10 rounded-full bg-primary/5 flex items-center justify-center text-primary opacity-0 group-hover:opacity-100 -translate-x-4 group-hover:translate-x-0 transition-all duration-300">
+              <span class="material-symbols-outlined">arrow_forward</span>
+            </div>
+          </div>
+          <div>
+            <h3 class="font-headline-md text-3xl font-extrabold text-primary mb-3">
+              {{ langService.language() === 'en' ? 'Ayurveda Basics' : 'आयुर्वेद मूलतत्त्वे' }}
+            </h3>
+            <p class="font-body-md text-lg text-on-surface-variant leading-relaxed opacity-90 line-clamp-3">
+              {{ langService.language() === 'en' ? 'Discover timeless Ayurvedic principles tailored for modern living. Learn how to balance your doshas naturally.' : 'आधुनिक जीवनासाठी तयार केलेली कालातीत आयुर्वेदिक तत्त्वे शोधा. तुमचे दोष नैसर्गिकरित्या कसे संतुलित करायचे ते शिका.' }}
+            </p>
+          </div>
+        </div>
+
+        <!-- Ask Query Card -->
+        <div routerLink="/ask-shweta" class="premium-card p-8 md:p-10 flex flex-col justify-between group cursor-pointer bg-gradient-to-br from-white to-secondary/5 min-h-[300px]">
+          <div class="flex justify-between items-start mb-6">
+            <div class="w-16 h-16 rounded-2xl bg-secondary/10 flex items-center justify-center text-secondary group-hover:bg-secondary group-hover:text-white transition-colors duration-300">
+              <span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">live_help</span>
+            </div>
+            <div class="w-10 h-10 rounded-full bg-secondary/5 flex items-center justify-center text-secondary opacity-0 group-hover:opacity-100 -translate-x-4 group-hover:translate-x-0 transition-all duration-300">
+              <span class="material-symbols-outlined">arrow_forward</span>
+            </div>
+          </div>
+          <div>
+            <h3 class="font-headline-md text-3xl font-extrabold text-secondary mb-3">
+              {{ langService.language() === 'en' ? 'Ask Query' : 'प्रश्न विचारा' }}
+            </h3>
+            <p class="font-body-md text-lg text-on-surface-variant leading-relaxed opacity-90 line-clamp-3">
+              {{ langService.language() === 'en' ? 'Have specific health concerns? Submit your queries directly to Shweta for personalized expert guidance.' : 'विशिष्ट आरोग्यविषयक समस्या आहेत? वैयक्तिकृत तज्ञांच्या मार्गदर्शनासाठी तुमचे प्रश्न थेट श्वेताकडे सबमिट करा.' }}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter Section -->
+  <section class="px-container-margin pb-16 pt-8 animate-reveal stagger-3">
+    <div class="bg-primary p-16 rounded-[4rem] text-center flex flex-col items-center gap-8 premium-shadow relative overflow-hidden text-white">
+      <!-- Decorative circles -->
+      <div class="absolute -top-32 -right-32 w-96 h-96 bg-white/5 rounded-full blur-3xl"></div>
+      <div class="absolute -bottom-32 -left-32 w-96 h-96 bg-white/5 rounded-full blur-3xl"></div>
+      <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+
+      <div class="relative z-10 w-20 h-20 bg-white/10 rounded-full flex items-center justify-center backdrop-blur-md border border-white/20 mb-4">
+        <span class="material-symbols-outlined text-4xl">mail</span>
+      </div>
+
+      <h2 class="relative z-10 font-headline-xl text-5xl md:text-6xl font-extrabold tracking-tight max-w-2xl">
+        {{ langService.language() === 'en' ? 'Join the Veda Family' : 'वेद परिवारात सामील व्हा' }}
+      </h2>
+      <p class="relative z-10 font-body-md text-xl opacity-80 max-w-xl font-light">
+        {{ langService.language() === 'en' ? 'Weekly wellness secrets delivered to your inbox, combining data with tradition.' : 'साप्ताहिक आरोग्य रहस्ये तुमच्या इनबॉक्समध्ये पाठवली जातात, डेटा आणि परंपरेचा मेळ.' }}
+      </p>
+      
+      <div class="relative z-10 w-full flex flex-col gap-4 mt-8 max-w-md">
+        <input 
+          type="email" 
+          placeholder="{{ langService.language() === 'en' ? 'Your Email Address' : 'तुमचा ईमेल पत्ता' }}"
+          class="w-full bg-white/10 border border-white/20 rounded-2xl px-8 py-6 text-white placeholder:text-white/50 focus:ring-2 focus:ring-secondary outline-none transition-all font-body-md text-lg backdrop-blur-sm shadow-inner">
+        <button class="btn-secondary-premium w-full text-xl flex items-center justify-center gap-3 mt-2">
+          {{ langService.language() === 'en' ? 'Subscribe Now' : 'आता सबस्क्राइब करा' }}
+          <span class="material-symbols-outlined">send</span>
+        </button>
+      </div>
+    </div>
+  </section>
+</main>

@@ -1,0 +1,56 @@
+<footer class="w-full px-container-margin py-stack-lg flex flex-col items-center gap-stack-md text-center bg-surface-container-highest border-t border-outline-variant/20 rounded-t-3xl">
+  <div class="font-headline-md text-headline-md-mobile text-primary font-bold">VedaHealth</div>
+  
+  <nav class="flex flex-wrap justify-center gap-x-6 gap-y-2">
+    <a routerLink="/home" class="text-on-surface-variant font-label-sm text-label-sm hover:text-secondary transition-colors">
+      {{ langService.language() === 'en' ? 'Home' : 'मुख्य पृष्ठ' }}
+    </a>
+    <a routerLink="/health-tips" class="text-on-surface-variant font-label-sm text-label-sm hover:text-secondary transition-colors">
+      {{ langService.language() === 'en' ? 'Health Tips' : 'आरोग्य टिप्स' }}
+    </a>
+    <a routerLink="/resources" class="text-on-surface-variant font-label-sm text-label-sm hover:text-secondary transition-colors">
+      {{ langService.language() === 'en' ? 'Resources' : 'संसाधने' }}
+    </a>
+    <a routerLink="/suvarana-sathva" class="text-on-surface-variant font-label-sm text-label-sm hover:text-secondary transition-colors">
+      {{ langService.language() === 'en' ? 'Suvarana Sathva' : 'सुवर्ण सत्त्व' }}
+    </a>
+    <a routerLink="/ask-shweta" class="text-on-surface-variant font-label-sm text-label-sm hover:text-secondary transition-colors">
+      {{ langService.language() === 'en' ? 'Ask Shweta' : 'श्वेताला विचारा' }}
+    </a>
+  </nav>
+
+  <p class="font-body-md text-body-md text-on-surface-variant max-w-xs mx-auto">
+    {{ langService.language() === 'en' ? 'Modern Science. Traditional Wisdom. Your journey to holistic health begins here.' : 'आधुनिक विज्ञान. पारंपारिक ज्ञान. तुमच्या सर्वांगीण आरोग्याचा प्रवास इथून सुरू होतो.' }}
+  </p>
+
+  <div class="pt-4 border-t border-outline-variant/10 w-full">
+    <p class="text-[12px] text-on-surface-variant/60 italic">
+      © {{ currentYear }} VedaHealth. {{ langService.language() === 'en' ? 'All Rights Reserved.' : 'सर्व हक्क राखीव.' }}
+    </p>
+  </div>
+</footer>
+
+<!-- Bottom Navigation Bar (Mobile Only) - Floating for better UX -->
+<nav class="md:hidden fixed bottom-6 left-1/2 -translate-x-1/2 w-[90%] bg-white/80 backdrop-blur-lg shadow-2xl rounded-3xl px-6 py-3 flex justify-between items-center z-[60] border border-white/20">
+  <a routerLink="/home" routerLinkActive="text-primary scale-110" [routerLinkActiveOptions]="{exact: true}" class="flex flex-col items-center gap-1 text-on-surface-variant transition-all">
+    <span class="material-symbols-outlined" [style.font-variation-settings]="'FILL' + (isActive('/home') ? ' 1' : ' 0')">home</span>
+    <span class="text-[10px] font-bold">Home</span>
+  </a>
+  <a routerLink="/health-tips" routerLinkActive="text-primary scale-110" class="flex flex-col items-center gap-1 text-on-surface-variant transition-all">
+    <span class="material-symbols-outlined" [style.font-variation-settings]="'FILL' + (isActive('/health-tips') ? ' 1' : ' 0')">spa</span>
+    <span class="text-[10px] font-bold">Tips</span>
+  </a>
+  <a routerLink="/ask-shweta" routerLinkActive="scale-125" class="relative -mt-10">
+    <div class="w-14 h-14 bg-secondary text-on-secondary rounded-2xl shadow-xl flex items-center justify-center transition-transform active:scale-90">
+      <span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">chat_bubble</span>
+    </div>
+  </a>
+  <a routerLink="/resources" routerLinkActive="text-primary scale-110" class="flex flex-col items-center gap-1 text-on-surface-variant transition-all">
+    <span class="material-symbols-outlined" [style.font-variation-settings]="'FILL' + (isActive('/resources') ? ' 1' : ' 0')">book_2</span>
+    <span class="text-[10px] font-bold">Library</span>
+  </a>
+  <a routerLink="/suvarana-sathva" routerLinkActive="text-primary scale-110" class="flex flex-col items-center gap-1 text-on-surface-variant transition-all">
+    <span class="material-symbols-outlined" [style.font-variation-settings]="'FILL' + (isActive('/suvarana-sathva') ? ' 1' : ' 0')">verified</span>
+    <span class="text-[10px] font-bold">Veda</span>
+  </a>
+</nav>
